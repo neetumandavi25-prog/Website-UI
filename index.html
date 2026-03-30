@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit - Grocery Delivery in Minutes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <p>Get 10% off on your first order! Use code: <strong>BLINKIT10</strong></p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="blink">blink</span><span class="it">it</span>
+            </div>
+            
+            <div class="location-selector">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="location-text">
+                    <span class="delivery-time">Delivery in 10 minutes</span>
+                    <span class="location">Select Location</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for products...">
+            </div>
+            
+            <div class="header-actions">
+                <button class="login-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </button>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                    <span class="cart-text">My Cart</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="category-nav-container">
+            <div class="category-nav-item active" data-category="all">
+                <i class="fas fa-th-large"></i>
+                <span>All</span>
+            </div>
+            <div class="category-nav-item" data-category="fruits">
+                <span class="category-emoji">🍎</span>
+                <span>Fruits</span>
+            </div>
+            <div class="category-nav-item" data-category="vegetables">
+                <span class="category-emoji">🥬</span>
+                <span>Vegetables</span>
+            </div>
+            <div class="category-nav-item" data-category="dairy">
+                <span class="category-emoji">🥛</span>
+                <span>Dairy</span>
+            </div>
+            <div class="category-nav-item" data-category="snacks">
+                <span class="category-emoji">🍿</span>
+                <span>Snacks</span>
+            </div>
+            <div class="category-nav-item" data-category="beverages">
+                <span class="category-emoji">🥤</span>
+                <span>Beverages</span>
+            </div>
+            <div class="category-nav-item" data-category="bakery">
+                <span class="category-emoji">🍞</span>
+                <span>Bakery</span>
+            </div>
+            <div class="category-nav-item" data-category="personal-care">
+                <span class="category-emoji">🧴</span>
+                <span>Personal Care</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Stock up on daily essentials</h1>
+            <p>Get farm-fresh goodness & a range of exotic fruits, vegetables, eggs & more</p>
+            <button class="shop-now-btn">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <div class="hero-emoji">🛒</div>
+        </div>
+    </section>
+
+    <!-- Promotional Banners -->
+    <section class="promo-banners">
+        <div class="promo-banner">
+            <div class="promo-icon">🥬</div>
+            <div class="promo-content">
+                <h3>Fresh Vegetables</h3>
+                <p>Up to 40% off</p>
+            </div>
+        </div>
+        <div class="promo-banner">
+            <div class="promo-icon">🍎</div>
+            <div class="promo-content">
+                <h3>Fresh Fruits</h3>
+                <p>Up to 30% off</p>
+            </div>
+        </div>
+        <div class="promo-banner">
+            <div class="promo-icon">🥛</div>
+            <div class="promo-content">
+                <h3>Dairy Products</h3>
+                <p>Up to 25% off</p>
+            </div>
+        </div>
+        <div class="promo-banner">
+            <div class="promo-icon">🍿</div>
+            <div class="promo-content">
+                <h3>Snacks & More</h3>
+                <p>Up to 20% off</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2>Popular Products</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="fruits">Fruits</button>
+                <button class="filter-btn" data-category="vegetables">Vegetables</button>
+                <button class="filter-btn" data-category="dairy">Dairy</button>
+                <button class="filter-btn" data-category="snacks">Snacks</button>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>My Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Lead</a></li>
+                    <li><a href="#">Value</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Fruits & Vegetables</a></li>
+                    <li><a href="#">Dairy & Breakfast</a></li>
+                    <li><a href="#">Snacks & Beverages</a></li>
+                    <li><a href="#">Personal Care</a></li>
+                    <li><a href="#">Home & Kitchen</a></li>
+                    <li><a href="#">Baby Care</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="app-download">
+                    <h4>Download App</h4>
+                    <div class="app-buttons">
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Blinkit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
